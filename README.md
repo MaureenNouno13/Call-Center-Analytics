@@ -52,6 +52,7 @@ Développement d'indicateurs et de mesures DAX pour analyser les performances op
 Conception de trois pages analytiques :
 
 **Page 1 – Vue globale du service client**
+![Dashboard](images/dashboard.png)
 - Nombre total d'appels.
 - Répartition des appels selon leur conformité SLA.
 - Taux de respect des SLA.
@@ -116,6 +117,12 @@ Call-Center-Analytics/
 ├── Call-Center-Analytics.Report/
 │
 ├── Call-Center-Analytics.SemanticModel/
+│
+├── Data/
+│
+├── Documentation/
+│
+├── Images/
 │
 ├── README.md
 │
