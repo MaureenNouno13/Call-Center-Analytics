@@ -1,0 +1,117 @@
+table 'Calls Data'
+	lineageTag: 2ebe09b9-0058-4977-8097-17394a446b68
+
+	column 'Call Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fa63064d-cee2-4ccd-934b-e7065c96be99
+		summarizeBy: none
+		sourceColumn: Call Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Call Type'
+		dataType: int64
+		formatString: 0
+		lineageTag: 21157fd7-5caa-4860-9d74-ff2d003d2fa2
+		summarizeBy: none
+		sourceColumn: Call Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: string
+		lineageTag: 0fe8b6aa-e576-4522-a9ad-a13f65f02d99
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CallDuration
+		dataType: int64
+		formatString: 0
+		lineageTag: d1d09a31-bb89-4d1e-86ed-02b74b717d9d
+		summarizeBy: sum
+		sourceColumn: CallDuration
+
+		annotation SummarizationSetBy = Automatic
+
+	column WaitTime
+		dataType: int64
+		formatString: 0
+		lineageTag: e5d2692b-6742-491a-a36c-b91dfaf1dee5
+		summarizeBy: sum
+		sourceColumn: WaitTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SLA Compliance'
+		dataType: string
+		lineageTag: 2ad8a319-8149-469d-a734-cf24ccc9c60d
+		summarizeBy: none
+		sourceColumn: SLA Compliance
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 905cbc13-7670-4ae5-91c1-ac8de91f80a8
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Charges per minutes (in $)'
+		dataType: decimal
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: 66d43fe7-9798-413e-bb34-0f905b4a70cc
+		summarizeBy: sum
+		sourceColumn: Charges per minutes (in $)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-FR"}
+
+	column 'Call Time'
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 8fb60c3a-c801-4374-808d-269e132ab5c9
+		summarizeBy: none
+		sourceColumn: Call Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	partition 'Calls Data' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\23769\Documents\CERTIFICATION DATASCIENTEST\POWER BI\Exam_PBI_Call_Center_Ressources\Call Center\csv\Call+Center+Data+2018.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié avec paramètres régionaux" = Table.TransformColumnTypes(#"En-têtes promus", {{"CallTimestamp", type datetime}}, "en-US"),
+				    #"Type modifié" = Table.TransformColumnTypes(#"Type modifié avec paramètres régionaux",{{"CallTimestamp", type text}, {"Call Type", Int64.Type}, {"EmployeeID", type text}, {"CallDuration", Int64.Type}, {"WaitTime", Int64.Type}, {"CallAbandoned", Int64.Type}}),
+				    #"Colonnes supprimées" = Table.RemoveColumns(#"Type modifié",{"CallAbandoned"}),
+				    #"Union Tables" = Table.Combine({#"Colonnes supprimées", #"Call+Center+Data+2019", #"Call+Center+Data+2020", #"Call+Center+Data+2021"}),
+				    #"Ajout Colonne SLA Compliance" = Table.AddColumn(#"Union Tables", "SLA Compliance", each if [WaitTime] < 35 then "Within SLA" else if [WaitTime] >= 35 then "Outside SLA" else null),
+				    #"Type modifié1" = Table.TransformColumnTypes(#"Ajout Colonne SLA Compliance",{{"CallTimestamp", type text}}),
+				    #"Séparation Date / Heure" = Table.SplitColumn(#"Type modifié1", "CallTimestamp", Splitter.SplitTextByEachDelimiter({" "}, QuoteStyle.None, false), {"CallTimestamp.1", "CallTimestamp.2"}),
+				    #"Colonnes renommées1" = Table.RenameColumns(#"Séparation Date / Heure",{{"CallTimestamp.2", "Call Time"}}),
+				    #"Type modifié4" = Table.TransformColumnTypes(#"Colonnes renommées1",{{"CallTimestamp.1", type date}}),
+				    #"Ajout Year" = Table.AddColumn(#"Type modifié4", "Year", each Date.Year([CallTimestamp.1])),
+				    #"Type modifié3" = Table.TransformColumnTypes(#"Ajout Year",{{"Year", type text}, {"Call Time", type time}}),
+				    #"Jointure Call Charges" = Table.NestedJoin(#"Type modifié3", {"Year", "Call Type"}, CallCharges, {"Attribut", "Call Type Key"}, "CallCharges", JoinKind.LeftOuter),
+				    #"CallCharges développé" = Table.ExpandTableColumn(#"Jointure Call Charges", "CallCharges", {"Valeur"}, {"CallCharges.Valeur"}),
+				    #"Colonnes renommées" = Table.RenameColumns(#"CallCharges développé",{{"CallTimestamp.1", "Call Date"}, {"CallCharges.Valeur", "Charges per minutes (in $)"}}),
+				    #"Type modifié2" = Table.TransformColumnTypes(#"Colonnes renommées",{{"Charges per minutes (in $)", Currency.Type}, {"Year", Int64.Type}}),
+				    #"Lignes triées" = Table.Sort(#"Type modifié2",{{"Year", Order.Descending}})
+				in
+				    #"Lignes triées"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

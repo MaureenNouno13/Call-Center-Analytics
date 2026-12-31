@@ -1,0 +1,66 @@
+table Time
+	lineageTag: 12b21e3c-1836-444c-8256-3db9496692d4
+
+	column Hour
+		formatString: 0
+		lineageTag: 072bb1ef-8fdf-42fb-b48d-034adbe76099
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Hour]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Minute
+		formatString: 0
+		lineageTag: c24b53b7-5fe6-4aef-8f30-adfd9b1cc721
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Minute]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Second
+		formatString: 0
+		lineageTag: f5cf7ecd-c8cd-4f3a-aac0-46cc6f46ba77
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Second]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Time
+		formatString: Long Time
+		lineageTag: af64e151-7b7a-452f-9796-862d4696d442
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Time]
+
+		variation Variation
+			isDefault
+			relationship: b868760f-5340-40b0-a14b-8009c793b32e
+			defaultHierarchy: LocalDateTable_20c73c55-9e4e-466b-9fed-eb0d62657684.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Time = calculated
+		mode: import
+		source = ```
+				
+				VAR HourTable = 
+				    SELECTCOLUMNS(GENERATESERIES((0), (23)), "Hour", [Value])
+				
+				VAR MinuteTable = 
+				    SELECTCOLUMNS(GENERATESERIES((0), (59)), "Minute", [Value])
+				
+				VAR SecondsTable = 
+				    SELECTCOLUMNS(GENERATESERIES((0), (59)), "Second", [Value])
+				
+				 RETURN
+				 
+				ADDCOLUMNS(
+				    CROSSJOIN(HourTable, MinuteTable, SecondsTable),
+				    "Time", TIME([Hour], [Minute], [Second]))
+				```
+
+	annotation PBI_Id = 9f68e442c2154102b552a692e37a954b
+

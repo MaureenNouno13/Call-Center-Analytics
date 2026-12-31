@@ -1,0 +1,26 @@
+relationship b868760f-5340-40b0-a14b-8009c793b32e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Time.Time
+	toColumn: LocalDateTable_20c73c55-9e4e-466b-9fed-eb0d62657684.Date
+
+relationship AutoDetected_33cf61ec-ca4f-40d6-97de-b878d2dcda68
+	fromColumn: 'Calls Data'.EmployeeID
+	toColumn: Employee.'Employee ID'
+
+relationship AutoDetected_4d4565a8-e10d-449e-a2b3-c73146c8b995
+	fromColumn: 'Calls Data'.'Call Type'
+	toColumn: 'Call Type'.'Call Type ID'
+
+relationship 8521ab6c-1eb9-480a-abd3-ded8fe973e3a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendar.'Full Date'
+	toColumn: LocalDateTable_8defcead-411b-4705-a592-e2b609adb53e.Date
+
+relationship eb082041-7707-4fcd-1d78-995674668a3a
+	fromColumn: 'Calls Data'.'Call Date'
+	toColumn: Calendar.'Full Date'
+
+relationship 71e76028-b830-278c-bc6a-3f5422bd223e
+	fromColumn: 'Calls Data'.'Call Time'
+	toColumn: Time.Time
+

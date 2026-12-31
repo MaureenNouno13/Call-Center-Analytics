@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 356,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 618.38305001469371,
+            "y": 1.1553020401540266
+          },
+          "nodeIndex": "Call Type",
+          "nodeLineageTag": "0152341f-4b9a-40dc-bf8e-5e465a8abfed",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 334.20156119318517,
+            "y": -50
+          },
+          "nodeIndex": "Calls Data",
+          "nodeLineageTag": "fdd264d1-aa5e-4e58-82a2-82fde5fc4a17",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 7.1404128197546584
+          },
+          "nodeIndex": "Employee",
+          "nodeLineageTag": "437d28cb-14a5-40c5-b161-0133777ea62a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 462.38305001469371,
+            "y": 512
+          },
+          "nodeIndex": "Time",
+          "nodeLineageTag": "12b21e3c-1836-444c-8256-3db9496692d4",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 21.383050014693708,
+            "y": 357
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "df02cb34-6356-401a-ac23-d286123eca32",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 635,
+            "y": 277
+          },
+          "nodeIndex": "Mesures",
+          "nodeLineageTag": "9ded9339-3666-4e92-ba00-dcddb20b5280",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "f8215f6f95d0ab375d71",
+  "position": {
+    "x": 19.087331722471522,
+    "y": 16.701415257162584,
+    "z": 2000,
+    "height": 52.490162236796692,
+    "width": 567.84811874352783,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Rapport des centres d'appel",
+                    "textStyle": {
+                      "fontFamily": "Corbel",
+                      "fontSize": "24pt",
+                      "color": "#ffffff"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

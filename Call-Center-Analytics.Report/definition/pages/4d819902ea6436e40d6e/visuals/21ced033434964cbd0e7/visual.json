@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "21ced033434964cbd0e7",
+  "position": {
+    "x": 88.27890921643079,
+    "y": 217.11839834311357,
+    "z": 8000,
+    "height": 391.29030031066623,
+    "width": 357.88746979634107,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Comment insérer un filtre pour chosir la date de début et de fin ? "
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

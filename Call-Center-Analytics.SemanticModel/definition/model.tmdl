@@ -1,0 +1,27 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Call+Center+Data+2019","Call+Center+Data+2020","Call+Center+Data+2021","Call Type","CallCharges","Employee","Calls Data"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_dc807b4f-3686-4167-82e9-c4d1893d4475
+ref table 'Call Type'
+ref table Employee
+ref table Time
+ref table LocalDateTable_20c73c55-9e4e-466b-9fed-eb0d62657684
+ref table Calendar
+ref table Mesures
+ref table 'Calls Data'
+ref table LocalDateTable_8defcead-411b-4705-a592-e2b609adb53e
+
+ref cultureInfo fr-FR
+

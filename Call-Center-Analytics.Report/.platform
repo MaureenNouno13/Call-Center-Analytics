@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Call-Center-Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d7715e00-2b58-4515-a7e3-0d0109615c90"
+  }
+}

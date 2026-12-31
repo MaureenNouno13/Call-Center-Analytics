@@ -1,0 +1,115 @@
+table Calendar
+	lineageTag: df02cb34-6356-401a-ac23-d286123eca32
+
+	column 'Full Date'
+		formatString: General Date
+		lineageTag: 806a8026-b1c5-4186-b6eb-52972597a191
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 8521ab6c-1eb9-480a-abd3-ded8fe973e3a
+			defaultHierarchy: LocalDateTable_8defcead-411b-4705-a592-e2b609adb53e.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR('Calendar'[Full Date])
+		formatString: 0
+		lineageTag: 49d6575d-d132-4900-ac57-64299e385825
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Number' = MONTH('Calendar'[Full Date])
+		formatString: 0
+		lineageTag: e1a44238-31c6-4c1d-a2f2-451a7fcc7c73
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Month = FORMAT('Calendar'[Full Date], "MMMM", "en-US")
+		lineageTag: 7f16888f-cc15-469e-992d-741a1bbbccd0
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month & Year ID' = FORMAT('Calendar'[Full Date], "YYYYMM")
+		lineageTag: 6677e2bc-b617-460f-ab07-bf547713f99a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month & Year' = FORMAT('Calendar'[Full Date], "MMMM YYYY")
+		lineageTag: ff3b8093-64a2-4699-9f2e-98fc21aa41eb
+		summarizeBy: none
+		sortByColumn: 'Month & Year ID'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day = DAY('Calendar'[Full Date])
+		formatString: 0
+		lineageTag: 796cb363-9af1-486c-bf6b-1f3d6547c259
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Weekday Number' = WEEKDAY('Calendar'[Full Date], 2)
+		formatString: 0
+		lineageTag: 5b4d14b8-6271-40db-a354-b28552b2b9cd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column Weekday = FORMAT('Calendar'[Full Date], "dddd", "en-US")
+		lineageTag: b19eb781-fecc-4ebd-a322-d68c151d8b6b
+		summarizeBy: none
+		sortByColumn: 'Weekday Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = "Q" & QUARTER('Calendar'[Full Date])
+		lineageTag: 83880080-dcc6-41f3-bc8e-5390fa651afa
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter & Year ID' = FORMAT('Calendar'[Full Date], "YYYYQ")
+		lineageTag: ca7102a9-f928-480a-902f-c2e7a51f69aa
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quarter & Year' = 'Calendar'[Quarter] & " " & 'Calendar'[Year]
+		lineageTag: f45c12e0-38fa-40e5-aeba-04a6dd0f44fe
+		summarizeBy: none
+		sortByColumn: 'Quarter & Year ID'
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hiérarchie'
+		lineageTag: 28df6a41-ab32-4314-8f74-b623786144ee
+
+		level Year
+			lineageTag: 5cf1983f-d503-49e2-ab52-603d4a45332c
+			column: Year
+
+		level Quarter
+			lineageTag: 36d62887-0d6c-4eae-a4ae-76abe0bc174f
+			column: Quarter
+
+		level Month
+			lineageTag: 647af204-f300-43b8-a0c6-391ed6e82980
+			column: Month
+
+		level 'Full Date'
+			lineageTag: 23e53b36-a6a5-4b6d-b7bd-8c21c06b62b3
+			column: 'Full Date'
+
+	partition Calendar = calculated
+		mode: import
+		source = CALENDARAUTO()
+
+	annotation PBI_Id = 859cedd416ba40cbaa027193ac16bcb9
+

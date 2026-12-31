@@ -1,0 +1,59 @@
+table Mesures
+	lineageTag: 9ded9339-3666-4e92-ba00-dcddb20b5280
+
+	measure 'Total Calls' = COUNT( 'Calls Data'[Call Date])
+		formatString: 0
+		lineageTag: 640b80ec-3684-46c7-b112-407a0ee17836
+
+	measure 'Total Revenue' = SUMX('Calls Data', 'Calls Data'[Charges per minutes (in $)]*('Calls Data'[CallDuration]/60))
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 39e7dd25-e06b-44ea-9ac4-9a9bb855af75
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Calls Average Revenue' = DIVIDE(Mesures[Total Revenue], COUNT('Calls Data'[Call Date]), BLANK())
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 8062fc0b-3eb0-4e08-bffb-150ede9f386b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Calls Average Time' = DIVIDE([Total Calls Duration], [Total Calls], BLANK())
+		lineageTag: ce126e95-015d-4df8-a848-70996fa9ed69
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Calls Duration' = ```
+			SUM('Calls Data'[CallDuration]) 
+			```
+		formatString: 0
+		lineageTag: 5029d414-b485-4bc0-9f73-118b17aaf989
+
+	measure 'Calls Outside SLA' = CALCULATE(COUNT('Calls Data'[Call Date]), 'Calls Data'[SLA Compliance] == "Outside SLA")
+		formatString: 0
+		lineageTag: bb25e9aa-7861-4254-81f0-daaecc5728b3
+
+	measure 'Calls Within SLA' = CALCULATE(COUNT('Calls Data'[Call Date]), 'Calls Data'[SLA Compliance] == "Within SLA")
+		formatString: 0
+		lineageTag: 72a1bc73-cc6a-42b2-8979-ed6644ff4098
+
+	measure 'Calls Outside SLA %' = DIVIDE([Calls Outside SLA], [Total Calls], "NA")
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 203120f7-5b48-4300-8ddf-66884e00f421
+
+	column Column
+		formatString: 0
+		lineageTag: 085ba16e-3d1e-4d56-b3b2-1b7ba1e390b5
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Mesures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 39a34f3ccce54cbb84c09d926a3013f5
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

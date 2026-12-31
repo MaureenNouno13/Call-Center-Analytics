@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "317c346003e9981600a7",
+  "position": {
+    "x": 753.94960303762514,
+    "y": 195.64515015533311,
+    "z": 7000,
+    "height": 343.57197100448741,
+    "width": 524.90162236796687,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Call Type"
+                    }
+                  },
+                  "Property": "Call Type Desc"
+                }
+              },
+              "queryRef": "Call Type.Call Type Desc",
+              "nativeQueryRef": "Call Type Desc",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Mesures"
+                    }
+                  },
+                  "Property": "Calls Average Time"
+                }
+              },
+              "queryRef": "Mesures.Calls Average Time",
+              "nativeQueryRef": "Calls Average Time"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Mesures"
+                  }
+                },
+                "Property": "Calls Average Time"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

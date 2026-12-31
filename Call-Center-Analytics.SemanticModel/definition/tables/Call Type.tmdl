@@ -1,0 +1,38 @@
+table 'Call Type'
+	lineageTag: 0152341f-4b9a-40dc-bf8e-5e465a8abfed
+
+	column 'Call Type ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1b8b9944-d32d-4ede-b307-cf77ed49b080
+		summarizeBy: none
+		sourceColumn: Call Type ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Call Type Desc'
+		dataType: string
+		lineageTag: 6da662a1-b004-49a5-9398-77edc94fd5ba
+		summarizeBy: none
+		sourceColumn: Call Type Desc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Call Type' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\23769\Documents\CERTIFICATION DATASCIENTEST\POWER BI\Exam_PBI_Call_Center_Ressources\Call Center\Lookup+Tables.xlsx"), null, true),
+				    call_types_Table = Source{[Item="call_types",Kind="Table"]}[Data],
+				    #"Type modifié" = Table.TransformColumnTypes(call_types_Table,{{"CallTypeID", Int64.Type}, {"CallTypeDesc", type text}}),
+				    #"Colonnes renommées" = Table.RenameColumns(#"Type modifié",{{"CallTypeDesc", "Call Type Desc"}, {"CallTypeID", "Call Type ID"}})
+				in
+				    #"Colonnes renommées"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

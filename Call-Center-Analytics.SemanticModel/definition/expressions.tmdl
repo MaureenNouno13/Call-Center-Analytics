@@ -1,0 +1,62 @@
+expression Call+Center+Data+2019 =
+		let
+		    Source = Csv.Document(File.Contents("C:\Users\23769\Documents\CERTIFICATION DATASCIENTEST\POWER BI\Exam_PBI_Call_Center_Ressources\Call Center\csv\Call+Center+Data+2019.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"CallTimestamp", type text}, {"Call Type", Int64.Type}, {"EmployeeID", type text}, {"CallDuration", Int64.Type}, {"WaitTime", Int64.Type}, {"CallAbandoned", Int64.Type}}),
+		    #"Colonnes supprimées" = Table.RemoveColumns(#"Type modifié",{"CallAbandoned"}),
+		    #"Type modifié avec paramètres régionaux" = Table.TransformColumnTypes(#"Colonnes supprimées", {{"CallTimestamp", type datetime}}, "en-US")
+		in
+		    #"Type modifié avec paramètres régionaux"
+	lineageTag: 6ea4c8c2-8f81-41c5-87fa-847e391ccf27
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Call+Center+Data+2020 =
+		let
+		    Source = Csv.Document(File.Contents("C:\Users\23769\Documents\CERTIFICATION DATASCIENTEST\POWER BI\Exam_PBI_Call_Center_Ressources\Call Center\csv\Call+Center+Data+2020.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+		    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+		    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"CallTimestamp", type text}, {"Call Type", Int64.Type}, {"EmployeeID", type text}, {"CallDuration", Int64.Type}, {"WaitTime", Int64.Type}, {"CallAbandoned", Int64.Type}}),
+		    #"Colonnes supprimées" = Table.RemoveColumns(#"Type modifié",{"CallAbandoned"}),
+		    #"Type modifié avec paramètres régionaux" = Table.TransformColumnTypes(#"Colonnes supprimées", {{"CallTimestamp", type datetime}}, "en-US")
+		in
+		    #"Type modifié avec paramètres régionaux"
+	lineageTag: 84659bb2-3ab5-4516-9e23-ffe7109019d5
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Call+Center+Data+2021 =
+		let
+		    Source = Excel.Workbook(File.Contents("C:\Users\23769\Documents\CERTIFICATION DATASCIENTEST\POWER BI\Exam_PBI_Call_Center_Ressources\Call Center\csv\Call+Center+Data+2021.xlsx"), null, true),
+		    Table1_Table = Source{[Item="Table1",Kind="Table"]}[Data],
+		    #"Type modifié" = Table.TransformColumnTypes(Table1_Table,{{"CallTimestamp", type datetime}, {"Call Type", Int64.Type}, {"EmployeeID", type text}, {"CallDuration", Int64.Type}, {"WaitTime", Int64.Type}, {"CallAbandoned", Int64.Type}}),
+		    #"Colonnes supprimées" = Table.RemoveColumns(#"Type modifié",{"CallAbandoned"}),
+		    #"Type modifié avec paramètres régionaux" = Table.TransformColumnTypes(#"Colonnes supprimées", {{"CallTimestamp", type datetime}}, "en-US")
+		in
+		    #"Type modifié avec paramètres régionaux"
+	lineageTag: 60c3e4a4-9bf2-467e-bf32-040d226f279d
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression CallCharges =
+		let
+		    Source = Excel.Workbook(File.Contents("C:\Users\23769\Documents\CERTIFICATION DATASCIENTEST\POWER BI\Exam_PBI_Call_Center_Ressources\Call Center\Call Charges.xlsx"), null, true),
+		    CallCharges_Table = Source{[Item="CallCharges",Kind="Table"]}[Data],
+		    #"Type modifié" = Table.TransformColumnTypes(CallCharges_Table,{{"Call Type Key", Int64.Type}, {"Call Type ", type text}, {"Call Charges 2018 (Min)", type number}, {"Call Charges 2019 (Min)", type number}, {"Call Charges 2020 (Min)", type number}, {"Call Charges 2021 (Min)", type number}}),
+		    #"Lignes inversées" = Table.ReverseRows(#"Type modifié"),
+		    #"Colonnes supprimées" = Table.RemoveColumns(#"Lignes inversées",{"Call Type "}),
+		    #"Tableau croisé dynamique des colonnes supprimé" = Table.UnpivotOtherColumns(#"Colonnes supprimées", {"Call Type Key"}, "Attribut", "Valeur"),
+		    #"Plage de texte extraite" = Table.TransformColumns(#"Tableau croisé dynamique des colonnes supprimé", {{"Attribut", each Text.Middle(_, 13, 4), type text}})
+		in
+		    #"Plage de texte extraite"
+	lineageTag: b9017a13-3886-4b33-bd98-051d626ae6ec
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
